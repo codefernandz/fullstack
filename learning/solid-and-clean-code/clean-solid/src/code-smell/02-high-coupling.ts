@@ -4,12 +4,17 @@
 // En este ejercicio se presenta un diseño con ALTO ACOPLAMIENTO (High Coupling)
 // y sin aplicar el principio de responsabilidad única (SRP).
 //
-// CODE SMELL: alto acoplamiento
+// PROBLEMA ORIGINAL (Code Smell):
 //  - UserSettings depende de toda la cadena Person → User → UserSettings.
 //  - Un cambio en Person obliga a modificar User y UserSettings.
 //  - UserSettings recibe y reenvía los datos de Person y User.
 //  - Los métodos de UserSettings acceden a propiedades de Person y User,
 //    creando dependencias transitivas entre las tres clases.
+//
+// QUÉ EVIDENCIA EL EJEMPLO:
+//  - La herencia encadena tres niveles y acopla el estado de las tres clases.
+//  - Cualquier cambio en la jerarquía obliga a tocar UserSettings.
+//  - El diseño se mantiene así intencionadamente para mostrar el smell.
 // ================================================================================
 
 // No aplicando el principio de responsabilidad única (SRP)

@@ -5,12 +5,22 @@
 // aplicando el principio de responsabilidad única (SRP) y priorizando la
 // composición frente a la herencia.
 //
-// BUENA PRÁCTICA: bajo acoplamiento
-//  - Person, User y Settings son piezas independientes con una sola razón
-//    para cambiar.
-//  - UserSettings compone las tres piezas en lugar de heredar de ellas.
-//  - Un cambio en Person no obliga a modificar User ni Settings.
-//  - UserSettings solo conoce las interfaces públicas de sus componentes.
+// PROBLEMA ORIGINAL (Code Smell):
+//  - En el ejercicio anterior (02) la jerarquía Person → User → UserSettings
+//    acoplaba las tres clases: cualquier cambio en Person obligaba a tocar
+//    User y UserSettings.
+//  - UserSettings recibía y reenviaba datos de las clases superiores.
+//  - Los métodos de UserSettings accedían a propiedades de Person y User,
+//    creando dependencias transitivas.
+//
+// SOLUCIÓN (Bajo acoplamiento + SRP + composición):
+//  1. Se separan las responsabilidades en tres piezas independientes:
+//     - Person: datos personales.
+//     - User: identidad de usuario y autenticación.
+//     - Settings: configuración.
+//  2. UserSettings COMPONE las tres piezas en lugar de heredar de ellas.
+//  3. Cada pieza expone solo lo necesario; un cambio en Person ya no obliga
+//     a modificar User ni Settings.
 // ================================================================================
 
 // Aplicando el principio de responsabilidad única

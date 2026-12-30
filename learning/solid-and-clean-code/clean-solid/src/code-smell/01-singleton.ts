@@ -2,18 +2,27 @@
 
 // ================================================================================
 // En este ejercicio se presenta un ejemplo de Singleton implementado con un
-// IIFE (Immediately Invoked Function Expression). Se refactoriza para que
-// esté correctamente tipado en TypeScript y se documenta su estructura.
+// IIFE (Immediately Invoked Function Expression).
 //
-// CODE SMELL: estado global, dificultad para testear y acoplamiento.
+// PROBLEMA ORIGINAL (Code Smell):
+//  - Estado global: la instancia vive en el closure del IIFE y persiste durante
+//    toda la aplicación.
+//  - Dificultad para testear: no se puede resetear fácilmente entre tests.
+//  - Acoplamiento: los consumidores dependen del singleton concreto, no de una
+//    abstracción.
+//
+// SOLUCIÓN (Tipado para TypeScript):
+//  1. Se define la interfaz `SingletonInstance` con la forma real del objeto.
+//  2. El estado interno se tipa como `SingletonInstance | undefined`.
+//  3. `createInstance()` y `getInstance()` devuelven `SingletonInstance`.
+//
+// El code smell se conserva intencionadamente (no se refactoriza a inyección
+// de dependencias).
 // ================================================================================
 
 // ================================================================================
 // 1.1 Tipo de la instancia del Singleton.
 // ================================================================================
-/**
- * Representa la instancia única del Singleton.
- */
 interface SingletonInstance {
   readonly message: string;
 }
@@ -26,8 +35,6 @@ const Singleton = (function (): { getInstance: () => SingletonInstance } {
 
   /**
    * Crea la instancia única del Singleton.
-   *
-   * @returns Nueva instancia del objeto.
    */
   function createInstance(): SingletonInstance {
     return { message: 'I am the instance' };
@@ -36,8 +43,6 @@ const Singleton = (function (): { getInstance: () => SingletonInstance } {
   return {
     /**
      * Devuelve la instancia única, creándola si no existe.
-     *
-     * @returns Instancia única del Singleton.
      */
     getInstance(): SingletonInstance {
       if (!instance) {
